@@ -1,0 +1,16 @@
+# .agent/config.yaml
+#
+# Pipeline-wide settings. Edit and save — no restart needed, run.sh reads
+# this fresh on every invocation.
+
+# require_spec_approval: true  → normal flow, pauses at awaiting_spec_approval
+#                                  for you to review spec.md before planning starts.
+# require_spec_approval: false → spec_writing advances straight into planning
+#                                  automatically. No human gate on the spec.
+#
+# The PR-approval gate (awaiting_pr_approval) is NOT affected by this setting —
+# that gate always requires human approval, on purpose. Skipping spec review
+# just means you trust the plan/implementation loop to catch problems instead;
+# skipping PR review would mean nothing human ever looks at the actual diff
+# before merge, which isn't a tradeoff this pipeline offers.
+require_spec_approval: true
